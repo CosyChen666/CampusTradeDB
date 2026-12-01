@@ -1,0 +1,79 @@
+﻿legacy_listing_id,legacy_seller_id,new_category_id,new_title,legacy_price,new_price,legacy_available_quantity,initial_quantity,listing_status
+2,2,6,Laundry Basket,199.99,6.99,192,218,ACTIVE
+3,3,8,Mini Desk Fan,299.99,24.99,293,309,ACTIVE
+4,4,3,Office Footrest,399.99,69.99,397,410,ACTIVE
+5,1,5,Adjustable Dumbbells,99.99,9.99,100,109,ACTIVE
+6,2,3,Bedside Table,199.99,24.99,199,209,ACTIVE
+7,3,4,Winter Jacket,299.99,14.99,298,309,ACTIVE
+8,4,5,Camping Backpack,399.99,59.99,400,409,ACTIVE
+9,1,1,Python Programming Textbook,99.99,8.99,100,109,ACTIVE
+10,2,8,LED Bedside Light,199.99,16.99,200,209,ACTIVE
+11,3,7,Scientific Calculator,299.99,39.99,300,310,ACTIVE
+12,4,7,Microscope Slides Set,399.99,69.99,400,407,ACTIVE
+13,1,5,Adjustable Dumbbells,99.99,9.99,100,108,ACTIVE
+14,2,8,Rice Cooker,199.99,16.99,200,207,ACTIVE
+15,3,5,Tennis Racket,299.99,34.99,300,307,ACTIVE
+16,4,4,Denim Jeans,399.99,24.99,400,408,ACTIVE
+17,1,6,Reusable Food Container,99.99,3.99,100,107,ACTIVE
+18,2,3,Ergonomic Study Chair,199.99,24.99,200,208,ACTIVE
+19,3,5,Basketball,299.99,34.99,300,307,ACTIVE
+20,4,6,Desk Organizer,399.99,16.99,400,407,ACTIVE
+21,1,4,Running Shoes,99.99,5.99,100,107,ACTIVE
+22,2,1,Linear Algebra Notes,199.99,14.99,200,207,ACTIVE
+23,3,1,Research Methods Handbook,299.99,19.99,300,307,ACTIVE
+24,4,1,Calculus Workbook,399.99,29.99,400,408,ACTIVE
+25,1,3,Desk Organizer Shelf,99.99,14.99,100,107,ACTIVE
+26,2,2,Wireless Mouse,199.99,49.99,200,207,ACTIVE
+27,3,2,Laptop Stand,299.99,79.99,300,307,ACTIVE
+28,4,2,27-inch Monitor,399.99,119.99,400,407,ACTIVE
+29,1,4,Running Shoes,99.99,5.99,100,108,ACTIVE
+30,2,1,Linear Algebra Notes,199.99,14.99,200,208,ACTIVE
+31,3,3,Adjustable Desk Lamp,299.99,39.99,300,307,ACTIVE
+32,4,2,Mechanical Keyboard,399.99,119.99,400,408,ACTIVE
+33,1,5,City Bicycle,99.99,9.99,100,107,ACTIVE
+34,2,4,Canvas Backpack,199.99,9.99,200,207,ACTIVE
+35,3,5,Basketball,299.99,34.99,300,307,ACTIVE
+36,4,3,Office Footrest,399.99,69.99,400,404,ACTIVE
+37,1,1,Database Systems Textbook,99.99,8.99,100,105,ACTIVE
+38,2,8,Rice Cooker,199.99,16.99,200,205,ACTIVE
+39,3,7,Digital Multimeter,299.99,39.99,300,305,ACTIVE
+40,4,2,Mechanical Keyboard,399.99,119.99,400,404,ACTIVE
+41,1,8,Compact Humidifier,99.99,9.99,100,104,ACTIVE
+42,2,4,Canvas Backpack,199.99,9.99,200,205,ACTIVE
+43,3,4,Sports T-shirt,299.99,14.99,300,304,ACTIVE
+44,4,7,Microscope Slides Set,399.99,69.99,400,404,ACTIVE
+45,1,7,Lab Notebook Pack,99.99,12.99,100,104,ACTIVE
+46,2,3,Bedside Table,199.99,24.99,200,204,ACTIVE
+47,3,1,Research Methods Handbook,299.99,19.99,300,304,ACTIVE
+48,4,4,Denim Jeans,399.99,24.99,400,404,ACTIVE
+49,1,5,City Bicycle,99.99,9.99,100,104,ACTIVE
+50,2,3,Ergonomic Study Chair,199.99,24.99,200,204,ACTIVE
+51,3,2,Laptop Stand,299.99,79.99,300,300,ACTIVE
+52,4,6,Desk Organizer,399.99,16.99,400,400,ACTIVE
+53,1,6,Study Planner,99.99,3.99,100,100,ACTIVE
+54,2,2,Noise-Cancelling Headphones,199.99,49.99,200,200,ACTIVE
+55,3,3,Adjustable Desk Lamp,299.99,39.99,300,300,ACTIVE
+56,4,1,Calculus Workbook,399.99,29.99,400,400,ACTIVE
+57,1,4,Raincoat,99.99,5.99,100,100,ACTIVE
+58,2,5,Badminton Set,199.99,19.99,200,200,ACTIVE
+59,3,6,Storage Box,299.99,9.99,300,300,ACTIVE
+60,4,2,27-inch Monitor,399.99,119.99,400,400,ACTIVE
+61,1,8,Garment Steamer,99.99,9.99,100,101,ACTIVE
+62,2,8,Rice Cooker,199.99,16.99,200,200,ACTIVE
+63,3,3,Adjustable Desk Lamp,299.99,39.99,300,300,ACTIVE
+64,4,6,Travel Mug,399.99,16.99,400,401,ACTIVE
+65,1,2,Portable SSD,99.99,29.99,100,101,ACTIVE
+66,2,6,Laundry Basket,199.99,6.99,200,200,ACTIVE
+67,3,1,Academic Writing Guide,299.99,19.99,300,300,ACTIVE
+68,4,4,Campus Hoodie,399.99,24.99,400,400,ACTIVE
+69,1,8,Garment Steamer,99.99,9.99,100,100,ACTIVE
+72,4,7,Precision Scale,399.99,69.99,400,400,ACTIVE
+73,1,1,Python Programming Textbook,99.99,8.99,100,100,ACTIVE
+74,2,5,Badminton Set,199.99,19.99,200,201,ACTIVE
+75,3,8,Mini Desk Fan,299.99,24.99,300,300,ACTIVE
+76,4,7,Microscope Slides Set,399.99,69.99,400,400,ACTIVE
+77,1,2,USB-C Hub,99.99,29.99,100,100,ACTIVE
+78,2,6,Insulated Water Bottle,199.99,6.99,200,201,ACTIVE
+79,3,7,Digital Multimeter,299.99,39.99,300,300,ACTIVE
+86,45,7,Archived demo listing A,999999.0,999999.0,1,0,REMOVED
+88,54,6,Archived demo listing B,9999999.0,9999999.0,1,0,REMOVED

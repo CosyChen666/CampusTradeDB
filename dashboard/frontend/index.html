@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusTradeDB live analytics dashboard for campus second-hand marketplace operations.">
+  <title>CampusTradeDB | Analytics & Database Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CT</div>
+        <div><strong>CampusTrade</strong><span>DATA INTELLIGENCE</span></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span>Overview</a>
+        <a class="nav-item" href="#market"><span class="nav-icon">◫</span>Marketplace</a>
+        <a class="nav-item" href="#users"><span class="nav-icon">♙</span>User insights</a>
+        <a class="nav-item" href="#revenue"><span class="nav-icon">↗</span>Revenue</a>
+        <a class="nav-item" href="#exposure"><span class="nav-icon">◎</span>Promotion opportunities</a>
+        <a class="nav-item" href="#design"><span class="nav-icon">▤</span>Database design</a>
+        <a class="nav-item" href="#logic"><span class="nav-icon">⚙</span>Business logic & testing</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="database-card"><span class="db-pulse"></span><div><b>MySQL connection</b><small id="connection-label">Checking connection…</small></div></div>
+        <div class="sidebar-foot">CAMPUS TRADE DB <span>v1.1</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">CAMPUS MARKETPLACE / ANALYTICS</div><h1>Platform overview</h1><p class="subtitle">A live view of trading activity, user behaviour and platform performance.</p></div>
+        <div class="top-actions"><div class="live-state"><i></i><span>LIVE DATA</span></div><button id="refresh-button" class="refresh-button"><span class="refresh-icon">↻</span> Refresh</button></div>
+      </header>
+
+      <section class="meta-row"><span id="last-updated">Waiting for first data refresh…</span><span class="auto-refresh">Auto-refresh every <b id="refresh-interval">60</b>s</span></section>
+      <div id="error-banner" class="error-banner hidden"></div>
+
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card"><div class="kpi-top"><span>Active users</span><span class="kpi-symbol mint">♙</span></div><strong id="kpi-users">—</strong><small>Registered active accounts</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Active listings</span><span class="kpi-symbol blue">◇</span></div><strong id="kpi-listings">—</strong><small id="kpi-listings-note">Of total listings</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Successful orders</span><span class="kpi-symbol amber">▤</span></div><strong id="kpi-orders">—</strong><small>Paid and completed orders</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Gross merchandise value</span><span class="kpi-symbol violet">$</span></div><strong id="kpi-gmv">—</strong><small>Value of successful orders</small></article>
+        <article class="kpi-card accent-card"><div class="kpi-top"><span>Platform revenue</span><span class="kpi-symbol revenue">↗</span></div><strong id="kpi-revenue">—</strong><small>Commission earned from trades</small></article>
+      </section>
+
+      <section class="section-heading" id="market"><div><div class="eyebrow">MARKETPLACE HEALTH</div><h2>Supply & demand</h2></div><span class="section-note">Based on listings and completed transactions</span></section>
+      <section class="chart-grid two-col">
+        <article class="panel"><div class="panel-heading"><div><h3>Category performance</h3><p>Sold units compared with active supply</p></div><span class="panel-tag">BY CATEGORY</span></div><div class="chart-wrap"><canvas id="category-chart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Buyer segments</h3><p>Successful spending by campus group</p></div><span class="panel-tag">USER GROUP</span></div><div class="chart-wrap"><canvas id="groups-chart"></canvas></div></article>
+      </section>
+      <section class="price-distribution-layout">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Category price distribution</h3><p>Non-removed listings grouped into fixed USD price bands</p></div><span class="panel-tag">PRICE RANGE</span></div>
+          <div class="chart-wrap price-chart-wrap"><canvas id="price-distribution-chart"></canvas></div>
+          <p class="small-note">Price bands are fixed thresholds for this coursework sample: under $25, $25–49.99, $50–99.99, $100–249.99, and $250 or more.</p>
+        </article>
+        <article class="panel table-panel">
+          <div class="panel-heading"><div><h3>Category price summary</h3><p>Minimum, average and maximum listing price</p></div><span class="panel-tag">USD</span></div>
+          <div class="table-scroll"><table><thead><tr><th>Category</th><th>Listings</th><th>Min</th><th>Average</th><th>Max</th></tr></thead><tbody id="price-stats-table"><tr><td colspan="5" class="empty-cell">Loading data…</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="section-heading" id="users"><div><div class="eyebrow">COMMUNITY & TRUST</div><h2>User insights</h2></div><span class="section-note">Buyer engagement and seller reputation</span></section>
+      <section class="chart-grid two-col">
+        <article class="panel table-panel"><div class="panel-heading"><div><h3>Most active buyers</h3><p>Ranked by paid and completed orders</p></div><span class="panel-tag">TOP 10</span></div><div class="table-scroll"><table><thead><tr><th>Buyer</th><th>Orders</th><th>Units</th><th>Spending</th></tr></thead><tbody id="buyers-table"><tr><td colspan="4" class="empty-cell">Loading data…</td></tr></tbody></table></div></article>
+        <article class="panel table-panel"><div class="panel-heading"><div><h3>Top sellers</h3><p>Sales volume and account reputation</p></div><span class="panel-tag">TOP 10</span></div><div class="table-scroll"><table><thead><tr><th>Seller</th><th>Orders</th><th>Units</th><th>Credit</th></tr></thead><tbody id="sellers-table"><tr><td colspan="4" class="empty-cell">Loading data…</td></tr></tbody></table></div></article>
+      </section>
+      <section class="chart-grid two-col compact-top">
+        <article class="panel"><div class="panel-heading"><div><h3>Seller reputation</h3><p>Customer ratings and platform credit score</p></div><span class="panel-tag">REVIEWS</span></div><div class="chart-wrap chart-short"><canvas id="credit-chart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Conversion funnel</h3><p>Marketplace discovery events</p></div><span class="panel-tag">ENGAGEMENT</span></div><div class="chart-wrap chart-short"><canvas id="funnel-chart"></canvas></div></article>
+      </section>
+
+      <section class="section-heading" id="revenue"><div><div class="eyebrow">FINANCIAL PERFORMANCE</div><h2>Revenue intelligence</h2></div><span class="section-note">Commission rate is configured in the database</span></section>
+      <section class="chart-grid two-col">
+        <article class="panel"><div class="panel-heading"><div><h3>Monthly platform revenue</h3><p>Commission revenue over time</p></div><span class="panel-tag">MONTHLY</span></div><div class="chart-wrap"><canvas id="revenue-chart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Revenue by category</h3><p>Contribution to total platform commission</p></div><span class="panel-tag">CATEGORY MIX</span></div><div class="chart-wrap"><canvas id="category-revenue-chart"></canvas></div></article>
+      </section>
+
+      <section class="section-heading" id="exposure"><div><div class="eyebrow">OPERATIONAL OPPORTUNITIES</div><h2>Low-exposure listings</h2></div><span class="section-note">Competitive price + below-average exposure + observed sales</span></section>
+      <article class="panel table-panel opportunity-panel"><div class="panel-heading"><div><h3>Listings worth promoting</h3><p>Price index below 0.80 and impressions below category average</p></div><span class="opportunity-count" id="opportunity-count">— candidates</span></div><div class="table-scroll"><table><thead><tr><th>Listing</th><th>Category</th><th>Price</th><th>Category avg.</th><th>Impressions</th><th>Orders</th><th>Price index</th></tr></thead><tbody id="exposure-table"><tr><td colspan="7" class="empty-cell">Loading data…</td></tr></tbody></table></div><div class="insight-note"><span>✦</span><p><b>How to interpret:</b> These listings are priced at least 20% below their category average, receive below-average impressions, and have recorded successful orders. They are promotion candidates—not proof that low exposure caused low sales.</p></div></article>
+
+      <section class="section-heading" id="design"><div><div class="eyebrow">CONCEPTUAL & LOGICAL MODEL</div><h2>Database design</h2></div><span class="section-note">Eight normalized relational entities · MySQL 8.0</span></section>
+      <article class="panel design-intro">
+        <div><span class="panel-tag">CONCEPTUAL MODEL</span><h3>CampusTradeDB entity relationship model</h3><p>The EER model connects campus users, categories, listings, orders, order items, comments, revenue records and listing events. Buyers and sellers are roles played by the same Users entity.</p></div>
+        <a class="text-link" href="assets/CampusTradeDB_ERD.svg" target="_blank" rel="noopener">Open full EER diagram ↗</a>
+        <img class="erd-image" src="assets/CampusTradeDB_ERD.png" alt="CampusTradeDB entity relationship diagram" loading="lazy">
+        <p class="small-note">The diagram is the conceptual relationship view. The field-level relational definitions below are based on the MySQL schema.</p>
+      </article>
+
+      <section class="design-summary-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Relational entities</h3><p>Primary keys (PK) and foreign keys (FK)</p></div><span class="panel-tag">8 TABLES</span></div><div id="schema-grid" class="schema-grid">
+          <div class="schema-card"><b>users</b><small>PK user_id · UNIQUE username, email</small><p>username · email · user_group · campus_zone · credit_score · account_status · created_at</p></div>
+          <div class="schema-card"><b>categories</b><small>PK category_id · UNIQUE category_name</small><p>category_name · description</p></div>
+          <div class="schema-card"><b>listings</b><small>PK listing_id · FK seller_id, category_id</small><p>title · description · condition_grade · price · initial_quantity · available_quantity · listing_status · avg_product_rating · image_url · created_at · updated_at</p></div>
+          <div class="schema-card"><b>orders</b><small>PK order_id · FK buyer_id</small><p>order_status · total_amount · created_at · paid_at · completed_at</p></div>
+          <div class="schema-card"><b>order_items</b><small>PK item_id · FK order_id, listing_id · UNIQUE(order_id, listing_id)</small><p>quantity · unit_price · line_total</p></div>
+          <div class="schema-card"><b>comments</b><small>PK comment_id · FK reviewer_id, listing_id, seller_id, nullable order_id</small><p>product_rating · seller_rating · comment_text · created_at</p></div>
+          <div class="schema-card"><b>revenue_records</b><small>PK revenue_id · FK order_item_id (UNIQUE)</small><p>commission_rate · gross_amount · commission_amount · recorded_at</p></div>
+          <div class="schema-card"><b>listing_events</b><small>PK event_id · FK listing_id, nullable user_id</small><p>event_type · event_time · optional anonymous user</p></div>
+        </div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Relationship cardinalities</h3><p>Business relationships represented in the EER model</p></div><span class="panel-tag">ER MODEL</span></div>
+          <div class="relationship-list">
+            <div><b>Users → Listings</b><span>1 : N · a user may publish many listings</span></div>
+            <div><b>Categories → Listings</b><span>1 : N · each listing belongs to one category</span></div>
+            <div><b>Users → Orders</b><span>1 : N · a user may place many buyer orders</span></div>
+            <div><b>Orders → Order_Items</b><span>1 : N · each order contains one or more items</span></div>
+            <div><b>Listings → Order_Items</b><span>1 : N · a listing may appear in historical order items</span></div>
+            <div><b>Users / Listings → Comments</b><span>1 : N · reviewer, seller and reviewed listing roles</span></div>
+            <div><b>Order_Items → Revenue_Records</b><span>1 : 0..1 · at most one commission record per item</span></div>
+            <div><b>Listings → Listing_Events</b><span>1 : N · impression, view and click events</span></div>
+            <div><b>Orders → Comments</b><span>1 : 0..N · a review may optionally reference the qualifying order</span></div>
+            <div><b>Users → Listing_Events</b><span>1 : 0..N · an event may be anonymous when user_id is NULL</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="normalization-grid">
+        <article class="panel"><span class="normal-form">1NF</span><h3>First Normal Form</h3><p>Attributes contain atomic values. Multiple products in an order are stored as separate order_items rows instead of a repeating list inside orders.</p></article>
+        <article class="panel"><span class="normal-form">2NF</span><h3>Second Normal Form</h3><p>Tables use single-column primary keys, so non-key attributes depend on the whole key. The orders–listings many-to-many relationship is resolved by order_items.</p></article>
+        <article class="panel"><span class="normal-form">3NF</span><h3>Third Normal Form</h3><p>Category names are stored once in categories and referenced by category_id. Credit level is derived from credit_score rather than duplicated as another stored user attribute.</p></article>
+      </section>
+      <article class="panel constraints-panel"><div class="panel-heading"><div><h3>Integrity constraints and design decisions</h3><p>Rules enforced by keys, checks, procedures and triggers</p></div><span class="panel-tag">DATA INTEGRITY</span></div>
+        <div class="constraint-chips"><span>Unique username & email</span><span>Positive listing price</span><span>Positive order quantity</span><span>Line total = quantity × unit price</span><span>Buyer ≠ seller</span><span>Active listing + sufficient stock</span><span>Valid order state transitions</span><span>5% coursework commission</span><span>One revenue row per order item</span><span>Review seller must own listing</span></div>
+      </article>
+
+      <section class="section-heading" id="logic"><div><div class="eyebrow">DATABASE AUTOMATION & QUALITY</div><h2>Business logic & testing</h2></div><span class="section-note">Stored programs and validation evidence</span></section>
+      <section class="logic-kpi-grid">
+        <article class="logic-kpi"><strong>2</strong><span>Stored functions</span></article>
+        <article class="logic-kpi"><strong>8</strong><span>Triggers</span></article>
+        <article class="logic-kpi"><strong>10</strong><span>Stored procedures</span></article>
+        <article class="logic-kpi pass-kpi"><strong>PASS</strong><span>Baseline integrity validation</span><small>Last locally confirmed after inventory repair</small></article>
+      </section>
+      <section class="logic-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Stored functions</h3><p>Reusable calculation and classification logic</p></div><span class="panel-tag">2 FUNCTIONS</span></div>
+          <div class="logic-item"><code>fn_calculate_commission(amount, rate)</code><p>Returns the rounded platform commission for a gross transaction amount and commission rate.</p></div>
+          <div class="logic-item"><code>fn_get_credit_level(score)</code><p>Maps a numeric seller credit score to EXCELLENT, GOOD, FAIR or NEEDS_IMPROVEMENT.</p></div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><h3>Triggers</h3><p>Automatic enforcement and aggregate maintenance</p></div><span class="panel-tag">8 TRIGGERS</span></div>
+          <div class="logic-item"><code>trg_order_items_bi_stock</code><p>Validates listing state, prevents self-purchase and reserves available inventory before an order item is inserted.</p></div>
+          <div class="logic-item"><code>trg_orders_bu_validate</code><p>Enforces permitted order status transitions and timestamps.</p></div>
+          <div class="logic-item"><code>trg_orders_au_revenue_and_stock</code><p>Creates per-item commission records on payment and restores reserved stock when a pending order is cancelled.</p></div>
+          <div class="logic-item"><code>trg_comments_bi_validate / trg_comments_bu_validate</code><p>Checks reviewer, listing owner and optional purchase provenance.</p></div>
+          <div class="logic-item"><code>trg_comments_ai_refresh_ratings / trg_comments_au_refresh_ratings / trg_comments_ad_refresh_ratings</code><p>Recalculates seller credit and listing average ratings after comments are inserted, updated or deleted.</p></div>
+        </article>
+      </section>
+      <article class="panel procedures-panel"><div class="panel-heading"><div><h3>Stored procedures</h3><p>Reusable transaction workflows for platform operations</p></div><span class="panel-tag">10 PROCEDURES</span></div>
+        <div class="procedure-grid">
+          <div><code>sp_refresh_seller_credit</code><span>Rebuild one seller's cached credit score.</span></div>
+          <div><code>sp_refresh_listing_rating</code><span>Rebuild one listing's average product rating.</span></div>
+          <div><code>sp_refresh_all_scores</code><span>Refresh all cached seller and listing ratings.</span></div>
+          <div><code>sp_place_order</code><span>Create a pending order and its first order item in a transaction.</span></div>
+          <div><code>sp_add_order_item</code><span>Add another listing to a pending order and refresh its total.</span></div>
+          <div><code>sp_pay_order</code><span>Move a pending order to paid; revenue is generated by trigger.</span></div>
+          <div><code>sp_complete_order</code><span>Complete a paid order.</span></div>
+          <div><code>sp_cancel_order</code><span>Cancel a pending order and release reserved stock.</span></div>
+          <div><code>sp_add_review</code><span>Submit a transaction-backed review.</span></div>
+          <div><code>sp_remove_listing</code><span>Remove comments/events and hard- or soft-remove a listing based on order history.</span></div>
+        </div>
+      </article>
+      <article class="panel testing-panel"><div class="panel-heading"><div><h3>Testing & validation</h3><p>Baseline integrity checks and business-rule test plan</p></div><span class="panel-tag">TEST PLAN</span></div>
+        <div class="validation-banner"><span class="validation-check">✓</span><div><b>Baseline integrity validation: PASS</b><small>Confirmed locally by running sql/06_validation.sql after the inventory reconciliation fix. This is a manually reported local result, not a live remote test.</small></div></div>
+        <div class="table-scroll"><table class="test-table"><thead><tr><th>ID</th><th>Test scenario</th><th>Expected outcome</th><th>Evidence status</th></tr></thead><tbody>
+          <tr><td>T01–T06</td><td>Seed counts, order totals, foreign keys, inventory, revenue and rating reconciliation</td><td>All baseline integrity issue counts are zero</td><td><span class="status-pill status-pass">PASS · locally confirmed</span></td></tr>
+          <tr><td>T07</td><td>Insufficient stock</td><td>Reject order; stock remains unchanged</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T08</td><td>Self-purchase</td><td>Reject purchase by listing owner</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T09</td><td>Add item after payment</td><td>Reject item insertion into a PAID order</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T10</td><td>Cancel pending order</td><td>Set status to CANCELLED and restore reserved stock</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T11</td><td>Complete unpaid order</td><td>Reject completion; order remains PENDING</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T12–T13</td><td>Invalid review provenance or seller mismatch</td><td>Reject comment inconsistent with buyer, order or listing owner</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T14</td><td>Remove listing with order history</td><td>Soft-remove listing; preserve historical orders; clean comments/events</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+          <tr><td>T15</td><td>Remove unused listing</td><td>Delete unused listing and associated comments/events</td><td><span class="status-pill status-plan">Test plan defined</span></td></tr>
+        </tbody></table></div>
+        <p class="small-note warning-note">Run destructive tests only against a disposable copy of the database. The optional sql/07_demo_workflow.sql changes sample data. The validation PASS shown here is the last result you reported from your local MySQL session.</p>
+      </article>
+
+      <footer><span>CampusTradeDB · Relational database course project</span><span>Read-only analytics · Refreshes from MySQL</span></footer>
+    </main>
+  </div>
+  <noscript>This dashboard requires JavaScript to fetch analytics data.</noscript>
+</body>
+</html>

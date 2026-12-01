@@ -1,0 +1,46 @@
+{
+  "legacy_source": {
+    "users": 48,
+    "goods": 78,
+    "orders": 348,
+    "comments": 50,
+    "profit_rows": 183,
+    "currentuser_rows": 10
+  },
+  "new_seed": {
+    "users": 48,
+    "categories": 8,
+    "listings": 78,
+    "orders": 354,
+    "order_items": 366,
+    "comments": 50,
+    "listing_events": 8405,
+    "revenue_records": 195
+  },
+  "low_exposure_candidate_listing_ids": [
+    13,
+    29,
+    37,
+    65
+  ],
+  "paid_legacy_orders": 177,
+  "pending_legacy_orders": 171,
+  "synthetic_multi_item_orders": 6,
+  "synthetic_multi_item_lines": 18,
+  "legacy_order_missing_buyer_ids": [
+    41,
+    42,
+    43,
+    47,
+    48,
+    49,
+    50
+  ],
+  "legacy_order_missing_listing_ids": [
+    1
+  ],
+  "legacy_seller_mismatch_count": 302,
+  "legacy_duplicate_email_count": 5,
+  "legacy_duplicate_phone_count": 6,
+  "event_low_exposure_candidates": 4
+}

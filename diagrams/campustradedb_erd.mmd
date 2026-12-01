@@ -1,0 +1,77 @@
+erDiagram
+    USERS ||--o{ LISTINGS : publishes
+    CATEGORIES ||--o{ LISTINGS : classifies
+    USERS ||--o{ ORDERS : places
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    LISTINGS ||--o{ ORDER_ITEMS : purchased_as
+    USERS ||--o{ COMMENTS : writes
+    USERS ||--o{ COMMENTS : receives_seller_review
+    LISTINGS ||--o{ COMMENTS : receives_product_review
+    ORDER_ITEMS ||--o| REVENUE_RECORDS : generates
+    LISTINGS ||--o{ LISTING_EVENTS : records
+    USERS o|--o{ LISTING_EVENTS : performs
+    ORDERS o|--o{ COMMENTS : may_be_verified_by
+
+    USERS {
+        bigint user_id PK
+        varchar username UK
+        varchar email UK
+        enum user_group
+        decimal credit_score
+        enum account_status
+    }
+    CATEGORIES {
+        int category_id PK
+        varchar category_name UK
+        varchar description
+    }
+    LISTINGS {
+        bigint listing_id PK
+        bigint seller_id FK
+        int category_id FK
+        varchar title
+        decimal price
+        int initial_quantity
+        int available_quantity
+        enum listing_status
+    }
+    ORDERS {
+        bigint order_id PK
+        bigint buyer_id FK
+        enum order_status
+        decimal total_amount
+        datetime created_at
+        datetime paid_at
+        datetime completed_at
+    }
+    ORDER_ITEMS {
+        bigint item_id PK
+        bigint order_id FK
+        bigint listing_id FK
+        int quantity
+        decimal unit_price
+        decimal line_total
+    }
+    COMMENTS {
+        bigint comment_id PK
+        bigint reviewer_id FK
+        bigint listing_id FK
+        bigint seller_id FK
+        bigint order_id FK
+        tinyint product_rating
+        tinyint seller_rating
+    }
+    REVENUE_RECORDS {
+        bigint revenue_id PK
+        bigint order_item_id FK,UK
+        decimal commission_rate
+        decimal gross_amount
+        decimal commission_amount
+    }
+    LISTING_EVENTS {
+        bigint event_id PK
+        bigint listing_id FK
+        bigint user_id FK
+        enum event_type
+        datetime event_time
+    }
